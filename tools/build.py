@@ -111,6 +111,8 @@ def build(src: Path, out: Path, partials: Path, baseurl: str) -> int:
             text = expand(path.read_text(encoding="utf-8"), partials, baseurl, {})
             if rel.parts[:2] == POSTS_DIR:
                 text = inject_post_chrome(text, partials, baseurl)
+            if INCLUDE.search(text):
+                raise SystemExit(f"build: include nao expandido em {path}")
             dst.write_text(text, encoding="utf-8")
             pages += 1
         else:
